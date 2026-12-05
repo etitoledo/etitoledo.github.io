@@ -99,6 +99,7 @@ a{color:inherit}
 .sheet h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
 .sheet p{font-size:19px;margin:0 0 14px}
 .sheet .tip{opacity:.85;font-size:17px}
+.sheetBtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 @media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}.sheet .wrap{grid-template-columns:minmax(0,1fr)}.sheet img{max-width:300px}}
 
 /* עליי */
@@ -169,8 +170,10 @@ body{padding-bottom:70px}
     <div>
       <h2>דף המשימות שלך</h2>
       <p>כל 4 המשימות בדף אחד: מסמנים ✓ בכל משימה שעשית, וכותבים מה גילית. כדאי לתלות על המקרר.</p>
-      <p class="tip">בטלפון: לחיצה ארוכה על התמונה ואז "שמירה". רוצה קובץ להדפסה? כתבי לי ואשלח לך.</p>
-      <a class="btn wa" id="sheetBtn" href="#">שלחי לי את הדף להדפסה</a>
+      <div class="sheetBtns">
+        <a class="btn pink" href="tasks.pdf" download="דף המשימות שלי.pdf" target="_blank" rel="noopener">⬇ להורדת הדף להדפסה</a>
+        <a class="btn ghost" id="sheetBtn" href="#">או שאשלח לך בוואטסאפ</a>
+      </div>
     </div>
   </div>
 </section>
