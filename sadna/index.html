@@ -166,6 +166,29 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
   .float{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- ספירה לאחור ---- */
+.cd{margin-top:22px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:10px 16px}
+.cd-l{font:700 16px "Rubik";color:var(--gold)}
+.cd-n{display:flex;align-items:baseline;gap:4px;direction:rtl}
+.cd-n b{font:900 26px/1 "Rubik";color:#fff;min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.cd-n i{font-style:normal;font-size:14px;color:#C9D3E6;margin-left:8px}
+.cd-light{background:var(--cream);border-color:var(--line);margin-top:12px}
+.cd-light .cd-l{color:var(--pink)}
+.cd-light .cd-n b{color:var(--navy)}
+.cd-light .cd-n i{color:#6b6770}
+
+/* ---- שאלות ---- */
+.faq{background:var(--cream)}
+.faq h2{font-size:clamp(30px,3.8vw,44px);text-align:center}
+.fq{max-width:760px;margin:30px auto 0;display:grid;gap:12px}
+.fq details{background:#fff;border-radius:18px;padding:0 22px;border:2px solid var(--line)}
+.fq summary{cursor:pointer;list-style:none;font:700 20px "Rubik";color:var(--navy);padding:18px 0;display:flex;justify-content:space-between;gap:12px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";color:var(--pink);font-size:28px;line-height:.8}
+.fq details[open] summary::after{content:"–"}
+.fq p{font-size:18px;padding:0 0 18px;color:var(--ink)}
+.fq a{color:var(--pink);font-weight:700}
 </style>
 </head>
 <body>
@@ -183,6 +206,7 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
         <a class="btn pink" href="#join">אני רוצה להירשם</a>
         <a class="btn ghost js-wa" href="#">יש לי שאלה</a>
       </div>
+<div class="cd js-cd" hidden><span class="cd-l">מחיר ההשקה נגמר בעוד</span><span class="cd-n"><b data-u="d">0</b><i>ימים</i><b data-u="h">00</b><i>שעות</i><b data-u="m">00</b><i>דקות</i><b data-u="s">00</b><i>שניות</i></span></div>
       <p class="meta">מתחילות ביום ראשון, 27.12.26 · "לב לאחים", נתניה</p>
     </div>
     <div class="art" aria-hidden="true">
@@ -232,15 +256,15 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
     <h2>מה עושים בסדנה?</h2>
     <p class="sub">חמישה מפגשים שהם היסודות של הבית: בית רגוע, שמח ומקדם יותר.</p>
     <div class="list">
-      <div class="m"><div><h3>נקודת הכח שלי בהורות</h3><p>מגלות את הכוחות שכבר יש בך, ולומדות לתאם ציפיות בבית.</p></div></div>
-      <div class="m"><div><h3>תחושת השייכות</h3><p>מה כל ילד צריך כדי להרגיש שיש לו מקום. "הילד לא עושה את זה נגדי, אלא בעדו."</p></div></div>
-      <div class="m"><div><h3>דרכי חינוך בולמות ומקדמות</h3><p>איך להגיב בלי להתפוצץ, ותרגיל הרגעה לרגע האמת.</p></div></div>
-      <div class="m"><div><h3>גבולות, חלק א': הגבול שלי</h3><p>למה כל כך קשה להציב גבול, ואיך מציבים אותו בעקביות, בנחישות ובכבוד.</p></div></div>
-      <div class="m"><div><h3>גבולות, חלק ב': מודל הרמזור</h3><p>מה באחריות ההורה, מה מחליטים יחד, ומה באחריות הילד.</p></div></div>
+      <div class="m"><div><h3>לגלות את הכח שכבר יש בך</h3><p>מגלות את הכוחות שלך כאמא, ומתאמות ציפיות בבית: ממך, מהילדים ומכולם.</p></div></div>
+      <div class="m"><div><h3>"למה הוא עושה לי את זה?"</h3><p>מה כל ילד צריך כדי להרגיש שיש לו מקום. הילד לא עושה את זה נגדך, אלא בשביל עצמו.</p></div></div>
+      <div class="m"><div><h3>להגיב בלי להתפוצץ</h3><p>מה בולם ומה מקדם, ותרגיל הרגעה קצר לרגע האמת.</p></div></div>
+      <div class="m"><div><h3>להציב גבול בלי צעקות ובלי אשמה</h3><p>למה כל כך קשה לנו להציב גבול, ואיך עומדים בו בעקביות, בנחישות ובכבוד.</p></div></div>
+      <div class="m"><div><h3>מי מחליט על מה? מודל הרמזור</h3><p>מה באחריות שלך, מה מחליטים יחד, ומה כבר באחריות הילד.</p></div></div>
     </div>
     <div class="extras">
       <div class="x"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg><div><b>ליווי בוואטסאפ</b><span>לאורך כל הסדנה, גם בין המפגשים.</span></div></div>
-      <div class="x"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg><div><b>שיעורי בית ליישום</b><span>יחד עם הבעל, אחרי כל מפגש.</span></div></div>
+      <div class="x"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg><div><b>שיעורי בית ליישום</b><span>אחרי כל מפגש, ליישום בבית יחד עם הבעל.</span></div></div>
       <div class="x"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>קבוצה קטנה</b><span>מספר המקומות מוגבל.</span></div></div>
     </div>
   </div>
@@ -268,6 +292,19 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
   </div>
 </section>
 
+<section class="band faq">
+  <div class="wrap">
+    <h2>שאלות ששואלות אותי</h2>
+    <div class="fq">
+      <details open><summary>בעלי צריך להגיע?</summary><p>לא. המפגשים לאמהות בלבד. אחרי כל מפגש יש שיעורי בית קצרים, ליישום בבית יחד עם הבעל.</p></details>
+      <details><summary>לאיזה גיל ילדים זה מתאים?</summary><p>מגיל 0 ועד 120. הכלים מתאימים לכל גיל, מהתינוק ועד המתבגר.</p></details>
+      <details><summary>ומה אם אפספס מפגש?</summary><p>אחרי כל מפגש עולה סיכום לקבוצת הוואטסאפ של הסדנה, כך שהתוכן לא הולך לאיבוד.</p></details>
+      <details><summary>יש החזר מקופת החולים?</summary><p>לחברות לאומית כן: אחרי ההחזר, כל הסדנה יוצאת 340 ₪ בלבד. בכללית ובמכבי אין כרגע החזר.</p></details>
+      <details><summary>יש לי עוד שאלה</summary><p>בשמחה. <a class="js-wa" href="#">כתבי לי בוואטסאפ</a>, או התקשרי: <a href="tel:+972504157979">050-4157979</a>.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="band join" id="join">
   <div class="wrap">
     <h2>מדליקות <em>יחד</em>.</h2>
@@ -284,7 +321,8 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
       <div class="card price">
         <div class="js-early"><span class="tag">מחיר השקה</span>
           <div class="num"><s>1,400</s>980<small> ₪</small></div>
-          <p class="until">לחברות הקבוצה ולצופות הסטטוס, עד יום שלישי 15.12 בחצות.</p></div>
+          <p class="until">לחברות הקבוצה ולצופות הסטטוס, עד יום שלישי 15.12 בחצות.</p>
+          <div class="cd js-cd cd-light" hidden><span class="cd-l">מחיר ההשקה נגמר בעוד</span><span class="cd-n"><b data-u="d">0</b><i>ימים</i><b data-u="h">00</b><i>שעות</i><b data-u="m">00</b><i>דקות</i><b data-u="s">00</b><i>שניות</i></span></div></div>
         <div class="js-late" hidden><span class="tag">מחיר הסדנה</span>
           <div class="num">1,400<small> ₪</small></div>
           <p class="until">5 מפגשים, ליווי בוואטסאפ ושיעורי בית ליישום.</p></div>
@@ -348,6 +386,20 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
   });
   document.getElementById('lm-x').addEventListener('click',function(){lm.close();});
   document.getElementById('lm-go').addEventListener('click',function(){lm.close();});
+  // ספירה לאחור עד סוף מחיר ההשקה
+  var END=new Date('2026-12-16T00:00:00+02:00').getTime();
+  var cds=document.querySelectorAll('.js-cd');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var ms=END-Date.now();
+    if(ms<=0){cds.forEach(function(c){c.hidden=true;});return;}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s=s%60;
+    cds.forEach(function(c){c.hidden=false;
+      c.querySelector('[data-u=d]').textContent=d;c.querySelector('[data-u=h]').textContent=pad(h);
+      c.querySelector('[data-u=m]').textContent=pad(m);c.querySelector('[data-u=s]').textContent=pad(s);});
+    setTimeout(tick,1000);
+  }
+  tick();
   // אחרי 15.12 בחצות מחיר ההשקה יורד מהדף לבד
   if(late){
     document.querySelector('.js-early').hidden=true;
