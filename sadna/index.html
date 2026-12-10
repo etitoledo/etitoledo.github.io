@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ומי מדליק אותך? | סדנת הורות בנתניה עם אתי טולדו</title>
+<meta name="description" content="5 מפגשי הדרכת הורים בנתניה, שמדליקים אותך מחדש. מתחילות ביום ראשון, 27.12.26, ב'לב לאחים'. ליווי בוואטסאפ לאורך כל הסדנה.">
+<meta property="og:title" content="ומי מדליק אותך? סדנת הורות בנתניה">
+<meta property="og:description" content="5 מפגשים שמדליקים אותך מחדש. מתחילות ב-27.12, 'לב לאחים', נתניה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://etitoledo.co.il/sadna/share.jpg">
+<meta property="og:url" content="https://etitoledo.co.il/sadna/">
+<link rel="canonical" href="https://etitoledo.co.il/sadna/">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Assistant:wght@400;600;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* IDEA  "את השמש של הבית": השמש מדליק את כל הנרות, ומי מדליק את אמא? הסדנה.
+   COLOUR  כחול כהה #17365D, ורוד #D3468A, זהב רך #F6DFA0, שמנת #FAF5EC, טקסט #414042
+   TYPE  Rubik לכותרות, Assistant לטקסט */
+:root{color-scheme:light;--navy:#17365D;--navy2:#1f4677;--pink:#D3468A;--gold:#F6DFA0;--cream:#FAF5EC;--ink:#414042;--line:#e8dfcf;--mauve:#A88BA9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 "Assistant",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Rubik",Arial,sans-serif;line-height:1.12;margin:0;text-wrap:balance;color:var(--navy)}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.kick{font-family:"Rubik";font-weight:700;color:var(--pink);font-size:17px;letter-spacing:.3px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 30px;border-radius:999px;font:700 19px "Rubik",Arial,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:22px;height:22px;fill:currentColor}
+.pink{background:var(--pink);color:#fff;box-shadow:0 10px 26px rgba(211,70,138,.38)}
+.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.mk{background:linear-gradient(transparent 55%,rgba(211,70,138,.9) 55%,rgba(211,70,138,.9) 92%,transparent 92%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk-y{background:linear-gradient(transparent 58%,#FBE3A6 58%,#FBE3A6 94%,transparent 94%);padding:0 .1em}
+
+/* ---- פתיחה ---- */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .circ{position:absolute;border-radius:50%;pointer-events:none}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;min-height:min(92vh,760px);padding-top:28px;padding-bottom:40px;position:relative;z-index:1}
+.hero .top{position:absolute;top:18px;right:max(5vw,18px);left:max(5vw,18px);display:flex;justify-content:space-between;align-items:center;z-index:3}
+.hero .top img{height:46px}
+.hero .top span{font-size:14px;color:#C9D3E6}
+.hero .txt{padding-top:60px}
+.hero .lead-in{font-family:"Rubik";font-weight:700;color:var(--gold);font-size:clamp(18px,2vw,22px)}
+.hero h1{color:#fff;font-weight:900;font-size:clamp(40px,5.6vw,72px);margin-top:16px}
+.hero h1 .q{display:block;margin-top:14px;font-size:1.18em}
+.hero .sub{font-size:clamp(19px,2vw,23px);color:#DCE4EF;margin-top:24px;max-width:30ch}
+.hero .sub b{color:#fff;font-family:"Rubik"}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .meta{margin-top:18px;font-size:16px;color:#C9D3E6}
+.hero .art{position:relative;align-self:stretch;min-height:420px}
+.hero .art img.m{position:absolute;left:50%;top:50%;width:min(560px,100%);transform:translate(-50%,-46%);
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 46%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 46%,#000 58%,transparent 100%)}
+.hero .ann{position:absolute;inset:0;pointer-events:none}
+.hero .ann svg{position:absolute;left:50%;top:50%;width:min(560px,100%);aspect-ratio:1122/1402;transform:translate(-50%,-46%);overflow:visible}
+.hero .ann-t{font-family:"Amatic SC",cursive;font-weight:700;font-size:64px;fill:#F7A8CD}
+
+/* ---- את השמש ---- */
+.sun{background:#fff}
+.sun .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.sun h2{font-size:clamp(34px,4.4vw,54px);font-weight:900}
+.sun h2 em{font-style:normal;color:var(--pink)}
+.sun p{font-size:20px;margin-top:18px}
+.qs{display:grid;gap:12px}
+.qs div{background:var(--cream);border-radius:18px;padding:18px 22px;font-family:"Rubik";font-weight:700;font-size:20px;color:var(--navy);border-right:6px solid var(--pink)}
+
+/* ---- מה יישאר ---- */
+.keep{background:var(--cream)}
+.keep h2{font-size:clamp(30px,3.8vw,46px);text-align:center}
+.keep h2 em{font-style:normal;color:var(--pink)}
+.outs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.o{background:#fff;border-radius:22px;padding:26px 20px 22px;text-align:center;box-shadow:0 6px 0 -1px var(--line)}
+.o .c{width:22px;height:48px;margin:18px auto 16px;position:relative;background:#fff;border:2px solid var(--line);border-radius:5px}
+.o .c::before{content:"";position:absolute;top:-22px;left:50%;margin-left:-9px;width:18px;height:24px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#FFF1C2,#F6A945 70%);box-shadow:0 0 18px 6px rgba(246,169,69,.35)}
+.o h3{font-size:21px}
+.o p{font-size:16px;margin-top:8px;color:#6b6770}
+
+/* ---- המפגשים ---- */
+.meet h2{font-size:clamp(30px,3.8vw,46px)}
+.meet .sub{font-size:19px;margin-top:10px}
+.list{margin-top:32px;display:grid;gap:14px;counter-reset:m}
+.m{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:18px 22px;border:2px solid var(--line);border-radius:22px}
+.m::before{counter-increment:m;content:counter(m);width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;font:900 26px "Rubik";display:flex;align-items:center;justify-content:center}
+.m h3{font-size:21px}
+.m p{font-size:17px;color:#5c5862;margin-top:3px}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.x{background:var(--navy);color:#fff;border-radius:22px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.x svg{flex:0 0 34px;width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.x b{display:block;font-family:"Rubik";font-size:19px}
+.x span{font-size:16px;color:#DCE4EF}
+
+/* ---- אתי ---- */
+.me{background:var(--cream)}
+.me .in{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+.me img{width:clamp(180px,24vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:8px solid #fff;box-shadow:0 0 0 5px var(--pink)}
+.me h2{font-size:clamp(28px,3.4vw,40px)}
+.me p{font-size:19px;margin-top:14px;max-width:56ch}
+
+/* ---- המלצות ---- */
+.tms h2{font-size:clamp(30px,3.8vw,44px);text-align:center}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.t{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px 24px 20px;position:relative}
+.t::before{content:"”";font:900 80px/1 "Rubik";color:var(--pink);display:block;height:44px}
+.t p{font-size:18px;color:var(--navy)}
+.t b{display:block;font-family:"Rubik";color:var(--pink);margin-top:12px;font-size:16px}
+
+/* ---- פרטים ומחיר ---- */
+.join{background:var(--navy);color:#fff}
+.join h2{color:#fff;font-size:clamp(32px,4vw,50px);text-align:center}
+.join h2 em{font-style:normal;color:var(--gold)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.card{background:#fff;color:var(--ink);border-radius:26px;padding:28px}
+.card h3{font-size:22px}
+.det{display:grid;gap:12px;margin-top:16px}
+.det div{display:flex;gap:12px;align-items:center;font-size:19px;color:var(--navy);font-weight:700}
+.det svg{flex:0 0 28px;width:28px;height:28px;stroke:var(--pink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.det small{display:block;font-weight:400;font-size:15px;color:#6b6770}
+.price .tag{display:inline-block;background:var(--pink);color:#fff;font:700 15px "Rubik";border-radius:999px;padding:4px 14px}
+.price .num{font:900 64px/1 "Rubik";color:var(--navy);margin-top:12px;direction:ltr;text-align:right}
+.price .num s{font-size:28px;font-weight:500;color:#9a96a0;margin-right:12px;text-decoration-color:var(--pink);text-decoration-thickness:3px;vertical-align:middle}
+.price .num small{font-size:34px}
+.price .until{font-size:17px;margin-top:6px}
+.price .leu{margin-top:18px;background:#FBE3EF;border-radius:16px;padding:14px 16px;font-size:17px;color:var(--navy)}
+.price .leu b{color:var(--pink);font-family:"Rubik"}
+.price .pay{width:100%;margin-top:16px}
+.navy{background:var(--navy);color:#fff}
+.who-pay{text-align:center;font-size:15px;color:#6b6770;margin-top:6px}
+.leu-note{margin-top:12px;background:#fff;border-radius:12px;padding:10px 14px;font-size:16px;border-right:4px solid var(--pink)}
+.leu-note b{color:var(--navy)}
+dialog.lm{border:0;border-radius:24px;padding:28px 26px 24px;max-width:420px;width:calc(100% - 32px);text-align:center;color:var(--ink);font:18px/1.55 "Assistant",Arial,sans-serif}
+dialog.lm::backdrop{background:rgba(15,38,67,.6)}
+dialog.lm h3{font-size:24px;margin-bottom:10px}
+dialog.lm p b{color:var(--pink)}
+dialog.lm .lm-sum{margin-top:14px;background:var(--cream);border-radius:14px;padding:12px;font-family:"Rubik";color:var(--navy);font-size:20px}
+dialog.lm .lm-sum b{color:var(--navy);font-size:26px}
+dialog.lm .lm-sum small{font-family:"Assistant";font-size:15px;color:#6b6770}
+dialog.lm .btn{width:100%;margin-top:18px}
+dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";margin-top:10px;cursor:pointer;text-decoration:underline}
+.join .final a.tel{color:#fff;font-family:"Rubik";font-weight:700;white-space:nowrap}
+.join .final{text-align:center;margin-top:36px}
+.join .final p{color:#DCE4EF;margin-top:14px;font-size:17px}
+.foot{background:#0F2643;color:#C9D3E6;text-align:center;padding:30px 18px 100px;font-size:16px}
+.foot img{height:56px;margin:0 auto 12px}
+.foot a{color:#fff}
+.foot .sig{font-family:"Rubik";font-weight:700;color:var(--gold);font-size:19px;margin-bottom:12px}
+
+/* כפתור צף בטלפון */
+.float{position:fixed;bottom:14px;right:14px;left:14px;z-index:20;display:none}
+.float .btn{width:100%}
+
+@media (max-width:860px){
+  .hero .in{grid-template-columns:1fr;min-height:0;padding-top:76px}
+  .hero .txt{padding-top:0;order:2}
+  .hero .art{order:1;min-height:0;height:340px;margin:0 -18px}
+  .hero .art img.m,.hero .ann svg{width:300px}
+  .sun .in,.me .in,.cards{grid-template-columns:1fr}
+  .me .in{justify-items:center;text-align:center}
+  .outs{grid-template-columns:1fr 1fr}
+  .extras,.tgrid{grid-template-columns:1fr}
+  .float{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="circ" style="width:360px;height:360px;left:-140px;top:-160px;background:var(--pink);opacity:.85"></div>
+  <div class="circ" style="width:300px;height:300px;right:-120px;bottom:-140px;background:var(--mauve);opacity:.55"></div>
+  <div class="top"><img src="logo-white.png" alt="אתי טולדו – תחנת כח לאמהות"><span>בס"ד</span></div>
+  <div class="wrap in">
+    <div class="txt">
+      <div class="lead-in">שמונה ערבים הדלקת אור לכל המשפחה.</div>
+      <h1>הַשַּׁמָּשׁ מדליק את כל הנרות. <span class="q"><span class="mk">ומי מדליק אותך?</span></span></h1>
+      <p class="sub">5 מפגשי הדרכת הורים בנתניה, <b>שמדליקים אותך מחדש.</b></p>
+      <div class="ctas">
+        <a class="btn pink" href="#join">אני רוצה להירשם</a>
+        <a class="btn ghost js-wa" href="#">יש לי שאלה</a>
+      </div>
+      <p class="meta">מתחילות ביום ראשון, 27.12.26 · "לב לאחים", נתניה</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <img class="m" src="menorah.jpg" alt="">
+      <div class="ann"><svg viewBox="0 0 1122 1402">
+        <path d="M 520 150 C 640 140 690 230 680 320 C 670 420 610 470 545 468 C 470 466 420 400 424 312 C 428 232 470 168 560 152 C 590 148 615 154 632 166" fill="none" stroke="#F06CAB" stroke-width="11" stroke-linecap="round"/>
+        <path d="M 820 110 C 780 118 745 138 712 168" fill="none" stroke="#F06CAB" stroke-width="9" stroke-linecap="round"/>
+        <path d="M 708 132 L 708 172 L 746 166" fill="none" stroke="#F06CAB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="ann-t" x="930" y="110" text-anchor="middle" style="font-size:110px" transform="rotate(-6 930 110)">זו את.</text>
+      </svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sun">
+  <div class="wrap in">
+    <div>
+      <div class="kick">רגע של כנות</div>
+      <h2>את <em>השמש</em> של הבית.</h2>
+      <p>מעירה, מארגנת, מרגיעה, מחבקת, ומדליקה לכולם את האור. אבל גם לשמש צריך שמן.</p>
+      <p>בסדנה תקבלי כלים פשוטים, שקט וכח, כדי להאיר בבית <span class="mk-y">בלי לכבות את עצמך.</span></p>
+    </div>
+    <div class="qs">
+      <div>עוד ערב שנגמר בצעקות?</div>
+      <div>הבטחת לעצמך שמחר יהיה אחרת?</div>
+      <div>את מדברת, והם לא שומעים?</div>
+      <div>מרגישה שנגמר לך הכח?</div>
+    </div>
+  </div>
+</section>
+
+<section class="band keep">
+  <div class="wrap">
+    <h2>מה <em>יישאר דולק</em> אצלך בבית?</h2>
+    <div class="outs">
+      <div class="o"><div class="c"></div><h3>להגיב בלי להתפוצץ</h3><p>לעצור רגע לפני, ולבחור איך להגיב.</p></div>
+      <div class="o"><div class="c"></div><h3>גבולות בלי מלחמות</h3><p>בעקביות, בנחישות ובכבוד.</p></div>
+      <div class="o"><div class="c"></div><h3>ילדים שמרגישים שיש להם מקום</h3><p>ולהבין מה הם מבקשים בלי מילים.</p></div>
+      <div class="o"><div class="c"></div><h3>אמא עם כח</h3><p>שיודעת מאיפה היא מתחילה, ולאן היא הולכת.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band meet">
+  <div class="wrap">
+    <div class="kick">5 מפגשים, צעד אחרי צעד</div>
+    <h2>מה עושים בסדנה?</h2>
+    <p class="sub">חמישה מפגשים שהם היסודות של הבית: בית רגוע, שמח ומקדם יותר.</p>
+    <div class="list">
+      <div class="m"><div><h3>נקודת הכח שלי בהורות</h3><p>מגלות את הכוחות שכבר יש בך, ולומדות לתאם ציפיות בבית.</p></div></div>
+      <div class="m"><div><h3>תחושת השייכות</h3><p>מה כל ילד צריך כדי להרגיש שיש לו מקום. "הילד לא עושה את זה נגדי, אלא בעדו."</p></div></div>
+      <div class="m"><div><h3>דרכי חינוך בולמות ומקדמות</h3><p>איך להגיב בלי להתפוצץ, ותרגיל הרגעה לרגע האמת.</p></div></div>
+      <div class="m"><div><h3>גבולות, חלק א': הגבול שלי</h3><p>למה כל כך קשה להציב גבול, ואיך מציבים אותו בעקביות, בנחישות ובכבוד.</p></div></div>
+      <div class="m"><div><h3>גבולות, חלק ב': מודל הרמזור</h3><p>מה באחריות ההורה, מה מחליטים יחד, ומה באחריות הילד.</p></div></div>
+    </div>
+    <div class="extras">
+      <div class="x"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg><div><b>ליווי בוואטסאפ</b><span>לאורך כל הסדנה, גם בין המפגשים.</span></div></div>
+      <div class="x"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg><div><b>שיעורי בית ליישום</b><span>יחד עם הבעל, אחרי כל מפגש.</span></div></div>
+      <div class="x"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>קבוצה קטנה</b><span>מספר המקומות מוגבל.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band me">
+  <div class="wrap in">
+    <img src="eti.jpg" alt="אתי טולדו">
+    <div>
+      <div class="kick">נעים מאוד</div>
+      <h2>אני אתי טולדו</h2>
+      <p>אשת חינוך עם יותר מ-20 שנה בגיל הרך, מנחת הורים, ומכשירה סטודנטיות לחינוך. ליוויתי לאורך הדרך המון הורים, ואני יודעת כמה כח צריך כדי לגדל בית, וכמה כח אפשר לקבל כשלא עושים את זה לבד.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tms">
+  <div class="wrap">
+    <h2>מה אמהות אומרות</h2>
+    <div class="tgrid">
+      <div class="t"><p>נתת לי המון כלים יומיומיים ומהותיים שאני מיישמת, ויש שיפור בחיי המשפחה.</p><b>מורן</b></div>
+      <div class="t"><p>לאחר כל מפגש חזרתי הביתה עם עוד רצון וחשק לשנות ולהשתנות. אני יכולה לומר שב״ה בחודש האחרון הבית הרבה יותר רגוע, הילדים יותר רגועים, אני יותר רגועה.</p><b>נהורא</b></div>
+      <div class="t"><p>יוצאת מהסדנא עם תיק מלא בצידה מבורכת: סבלנות, הכלה, הקשבה, רוגע, נתינה, עמידה במצבי לחץ.</p><b>שרית</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <h2>מדליקות <em>יחד</em>.</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>מתי ואיפה</h3>
+        <div class="det">
+          <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>יום ראשון, 27.12.26<small>י"ז בטבת תשפ"ז · מפגש ראשון מתוך חמישה</small></span></div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>20:00 עד 21:30</span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>"לב לאחים", נתניה</span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>קבוצה קטנה<small>מספר המקומות מוגבל</small></span></div>
+        </div>
+      </div>
+      <div class="card price">
+        <div class="js-early"><span class="tag">מחיר השקה</span>
+          <div class="num"><s>1,400</s>980<small> ₪</small></div>
+          <p class="until">לחברות הקבוצה ולצופות הסטטוס, עד יום שלישי 15.12 בחצות.</p></div>
+        <div class="js-late" hidden><span class="tag">מחיר הסדנה</span>
+          <div class="num">1,400<small> ₪</small></div>
+          <p class="until">5 מפגשים, ליווי בוואטסאפ ושיעורי בית ליישום.</p></div>
+        <a class="btn pink pay js-pay" data-pay="regular" href="#">להרשמה ותשלום – 980 ₪</a>
+        <p class="who-pay">לכל הקופות, חוץ מלאומית</p>
+        <div class="leu">חברות לאומית? <b>כל הסדנה יוצאת לכן 340 ₪ בלבד.</b>
+          <div class="leu-note"><b>לקוחות לאומית בלבד:</b> יש ללחוץ על הכפתור, ולרשום בקבלה את <b>שם הילד</b> (או אחד הילדים).</div>
+          <a class="btn navy pay js-leumit" href="#">לתשלום – לקוחות לאומית</a></div>
+      </div>
+    </div>
+    <div class="final">
+      <a class="btn ghost js-wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>יש לי שאלה לפני שנרשמת</a>
+      <p>לחיצה פותחת וואטסאפ אליי, עם הודעה מוכנה. אחזור אלייך אישית.</p>
+      <p>מעדיפה לדבר? לשיחות: <a href="tel:+972504157979" class="tel">050-4157979</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="logo-white.png" alt="אתי טולדו – תחנת כח לאמהות">
+  <div class="sig">כשאת מוטענת בכלים וכח, את פועלת אחרת.</div>
+  <div>לשיחות <a href="tel:+972504157979">050-4157979</a> · וואטסאפ <a href="https://wa.me/972584455680">058-4455680</a> · <a href="https://etitoledo.co.il/">etitoledo.co.il</a></div>
+  <div style="margin-top:8px;font-size:14px">ההחזר בהתאם לתנאי קופת חולים לאומית.</div>
+</footer>
+
+<dialog class="lm" id="lm" aria-labelledby="lm-t">
+  <h3 id="lm-t">רגע לפני התשלום</h3>
+  <p>הכפתור הזה מיועד ל<b>לקוחות לאומית בלבד</b>.</p>
+  <p>בדף התשלום, יש לרשום בקבלה את <b>שם הילד</b> (או אחד הילדים). זה חשוב כדי לקבל את ההחזר מהקופה.</p>
+  <p class="lm-sum">סכום התשלום: <b>1,290 ₪</b><br><small>אחרי ההחזר מהקופה, כל הסדנה יוצאת לך 340 ₪ בלבד.</small></p>
+  <a class="btn pink" id="lm-go" href="https://mrng.to/fVv59k1q6B" target="_blank" rel="noopener">הבנתי, להמשך לתשלום</a>
+  <button class="x2" type="button" id="lm-x">חזרה</button>
+</dialog>
+
+<div class="float"><a class="btn pink" href="#join">אני רוצה להירשם לסדנה</a></div>
+
+<script>
+(function(){
+  /* קישורי התשלום ממורנינג. כל עוד קישור ריק, הכפתור פותח וואטסאפ. */
+  var PAY={
+    regular:'https://mrng.to/SRd2GiFXVG',   // מחיר השקה 980 ₪ (עד 15.12), כל הקופות חוץ מלאומית
+    late:'',      // מחיר רגיל 1,400 ₪ (מ-16.12)
+    leumit:'https://mrng.to/fVv59k1q6B'     // לקוחות לאומית 1,290 ₪ בלבד
+  };
+  var msg='היי אתי, אני רוצה להירשם לסדנה בנתניה (27.12)';
+  var url='https://wa.me/972584455680?text='+encodeURIComponent(msg);
+  document.querySelectorAll('.js-wa').forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener';});
+  var late = new Date() >= new Date('2026-12-16T00:00:00+02:00');
+  document.querySelectorAll('.js-pay').forEach(function(a){
+    var k=a.getAttribute('data-pay'); if(k==='regular'&&late){k='late';a.textContent='להרשמה ותשלום – 1,400 ₪';}
+    a.href=PAY[k]||url; a.target='_blank'; a.rel='noopener';
+  });
+  // לקוחות לאומית: קודם הסבר על שם הילד בקבלה, ורק אז מעבר לתשלום
+  var lm=document.getElementById('lm');
+  document.getElementById('lm-go').href=PAY.leumit||url;
+  document.querySelectorAll('.js-leumit').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(lm&&lm.showModal){e.preventDefault();lm.showModal();}
+      else{a.href=PAY.leumit||url;a.target='_blank';}
+    });
+  });
+  document.getElementById('lm-x').addEventListener('click',function(){lm.close();});
+  document.getElementById('lm-go').addEventListener('click',function(){lm.close();});
+  // אחרי 15.12 בחצות מחיר ההשקה יורד מהדף לבד
+  if(late){
+    document.querySelector('.js-early').hidden=true;
+    document.querySelector('.js-late').hidden=false;
+  }
+})();
+</script>
+<script src="../config.js"></script>
+<script src="../analytics.js"></script>
+</body>
+</html>
