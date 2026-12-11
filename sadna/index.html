@@ -104,11 +104,15 @@ a{color:inherit}
 
 /* ---- המלצות ---- */
 .tms h2{font-size:clamp(30px,3.8vw,44px);text-align:center}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-.t{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px 24px 20px;position:relative}
-.t::before{content:"”";font:900 80px/1 "Rubik";color:var(--pink);display:block;height:44px}
-.t p{font-size:18px;color:var(--navy)}
-.t b{display:block;font-family:"Rubik";color:var(--pink);margin-top:12px;font-size:16px}
+.tms{background:var(--cream);border-top:2px solid var(--line)}
+.tsub{text-align:center;font-size:18px;color:#6b6770;margin-top:8px}
+.twall{columns:3 280px;column-gap:18px;margin-top:34px}
+.tw{break-inside:avoid;margin:0 0 18px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 2px 4px rgba(23,54,93,.06),0 10px 24px -10px rgba(23,54,93,.22)}
+.tw img{display:block;width:100%;height:auto;border-radius:12px}
+.twmore{margin-top:0}
+.tmore{text-align:center;margin-top:10px}
+.tbtn{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.tbtn:hover{background:var(--navy);color:#fff}
 
 /* ---- פרטים ומחיר ---- */
 .join{background:var(--navy);color:#fff}
@@ -162,7 +166,11 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
   .sun .in,.me .in,.cards{grid-template-columns:1fr}
   .me .in{justify-items:center;text-align:center}
   .outs{grid-template-columns:1fr 1fr}
-  .extras,.tgrid{grid-template-columns:1fr}
+  .extras{grid-template-columns:1fr}
+  .twall{columns:1;max-width:440px;margin-inline:auto}
+  .tw{padding:8px;border-radius:16px;margin-bottom:14px}
+  .tw img{border-radius:10px}
+  .tms:not(.open) #twall .tw:nth-child(n+6){display:none}
   .float{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -179,10 +187,10 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
 .cd-light .cd-n i{color:#6b6770}
 
 /* ---- שאלות ---- */
-.faq{background:var(--cream)}
+.faq{background:#fff}
 .faq h2{font-size:clamp(30px,3.8vw,44px);text-align:center}
 .fq{max-width:760px;margin:30px auto 0;display:grid;gap:12px}
-.fq details{background:#fff;border-radius:18px;padding:0 22px;border:2px solid var(--line)}
+.fq details{background:var(--cream);border-radius:18px;padding:0 22px;border:2px solid var(--line)}
 .fq summary{cursor:pointer;list-style:none;font:700 20px "Rubik";color:var(--navy);padding:18px 0;display:flex;justify-content:space-between;gap:12px}
 .fq summary::-webkit-details-marker{display:none}
 .fq summary::after{content:"+";color:var(--pink);font-size:28px;line-height:.8}
@@ -284,11 +292,29 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
 <section class="band tms">
   <div class="wrap">
     <h2>מה אמהות אומרות</h2>
-    <div class="tgrid">
-      <div class="t"><p>נתת לי המון כלים יומיומיים ומהותיים שאני מיישמת, ויש שיפור בחיי המשפחה.</p><b>מורן</b></div>
-      <div class="t"><p>לאחר כל מפגש חזרתי הביתה עם עוד רצון וחשק לשנות ולהשתנות. אני יכולה לומר שב״ה בחודש האחרון הבית הרבה יותר רגוע, הילדים יותר רגועים, אני יותר רגועה.</p><b>נהורא</b></div>
-      <div class="t"><p>יוצאת מהסדנא עם תיק מלא בצידה מבורכת: סבלנות, הכלה, הקשבה, רוגע, נתינה, עמידה במצבי לחץ.</p><b>שרית</b></div>
+    <p class="tsub">צילומים של הודעות אמיתיות שקיבלתי בוואטסאפ, אחרי הסדנה.</p>
+    <div class="twall" id="twall">
+      <figure class="tw"><img src="tms/t01.webp" width="409" height="326" loading="lazy" alt="המלצה בוואטסאפ: כשנרשמתי לא ידעתי מה יהיה התוכן, וכבר במפגש הראשון הרגשתי שאני צמאה לעוד"></figure>
+      <figure class="tw"><img src="tms/t02.webp" width="395" height="390" loading="lazy" alt="המלצה בוואטסאפ: נכנסתי עם חששות ויצאתי מחוזקת, עם מוטיבציה ליישם"></figure>
+      <figure class="tw"><img src="tms/t03.webp" width="409" height="247" loading="lazy" alt="המלצה בוואטסאפ: ניכנסתי כאחת שחושבת שיודעת הכל, ועשית לי בית ספר"></figure>
+      <figure class="tw"><img src="tms/t04.webp" width="402" height="355" loading="lazy" alt="המלצה בוואטסאפ: הגעתי עם רצון לשמוע ויצאתי עם כלים משמעותיים לחיים"></figure>
+      <figure class="tw"><img src="tms/t05.webp" width="300" height="382" loading="lazy" alt="המלצה בוואטסאפ: עזרת לי להאמין באמהות שלי, ונתת לי המון כלים יומיומיים"></figure>
+      <figure class="tw"><img src="tms/t06.webp" width="410" height="255" loading="lazy" alt="המלצה בוואטסאפ: תודה על סדרת מפגשים מלמדת ומהנה, טיפים וכלים שימושיים"></figure>
+      <figure class="tw"><img src="tms/t07.webp" width="380" height="224" loading="lazy" alt="המלצה בוואטסאפ: יצאתי עם המון הבנות שמלוות אותי ומאירות לי את הדרך"></figure>
+      <figure class="tw"><img src="tms/t08.webp" width="352" height="238" loading="lazy" alt="המלצה בוואטסאפ: יצאתי מהסדנה עם היכולת לתקשר את חוקי הבית"></figure>
     </div>
+    <div class="twall twmore" id="twmore" hidden>
+      <figure class="tw"><img src="tms/t09.webp" width="398" height="279" loading="lazy" alt="המלצה בוואטסאפ: תודה על ההארות ועל מענה בחיוך בלי שיפוטיות"></figure>
+      <figure class="tw"><img src="tms/t10.webp" width="290" height="254" loading="lazy" alt="המלצה בוואטסאפ: הסדנה עזרה לי להיות אמא סבלנית וקשובה"></figure>
+      <figure class="tw"><img src="tms/t11.webp" width="355" height="390" loading="lazy" alt="המלצה בוואטסאפ: האנרגיה בקבוצה הייתה ממכרת, ונהננו ללמוד להשכיל"></figure>
+      <figure class="tw"><img src="tms/t12.webp" width="440" height="200" loading="lazy" alt="המלצה בוואטסאפ: יצאתי עם כלים ויודעת איך לגדל ולחנך"></figure>
+      <figure class="tw"><img src="tms/t13.webp" width="380" height="205" loading="lazy" alt="המלצה בוואטסאפ: יצאתי עם הבנה שתמיד ניתן לשנות ולהתחיל דברים חדשים"></figure>
+      <figure class="tw"><img src="tms/t14.webp" width="352" height="230" loading="lazy" alt="המלצה בוואטסאפ: יצאתי עם בטחון בהורות וכלים לפעול לפי הדרך שלי"></figure>
+      <figure class="tw"><img src="tms/t15.webp" width="317" height="511" loading="lazy" alt="המלצה בוואטסאפ: הסדנה הייתה מאוד ברורה וממוקדת, ומחלת לך הרבה הצלחה"></figure>
+      <figure class="tw"><img src="tms/t16.webp" width="340" height="190" loading="lazy" alt="המלצה בוואטסאפ: יצאתי עם כלים ולימדת אותי לא לוותר לעצמנו ולא לילדינו"></figure>
+      <figure class="tw"><img src="tms/t17.webp" width="305" height="179" loading="lazy" alt="המלצה בוואטסאפ: הגעתי למטרה לקבל עוד כלים ועזרת לי להעביר את ההדרכה בביטחון"></figure>
+    </div>
+    <div class="tmore"><button class="btn tbtn" id="tmore" type="button" aria-expanded="false" aria-controls="twmore">עוד המלצות</button></div>
   </div>
 </section>
 
@@ -406,6 +432,10 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
     document.querySelector('.js-late').hidden=false;
   }
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('tmore'),m=document.getElementById('twmore');if(!b)return;
+b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.closest('.tms').classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'פחות המלצות':'עוד המלצות';if(!o)document.getElementById('twall').scrollIntoView({behavior:'smooth',block:'start'});});})();
 </script>
 <script src="../config.js"></script>
 <script src="../analytics.js"></script>
