@@ -134,6 +134,22 @@ a{color:inherit}
 .price .leu b{color:var(--pink);font-family:"Rubik"}
 .price .pay{width:100%;margin-top:16px}
 .navy{background:var(--navy);color:#fff}
+.price .per{font:700 18px "Rubik";color:var(--pink);margin-top:8px}
+.val{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:36px}
+.val>div{border-radius:26px;padding:28px}
+.val-get{background:#fff;color:var(--ink)}
+.val h3{font-size:22px}
+.val ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.val li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5}
+.val li svg{flex:0 0 26px;width:26px;height:26px;margin-top:1px;background:#FBE3EF;border-radius:50%;padding:4px;stroke:var(--pink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.val li b{color:var(--navy);font-family:"Rubik"}
+.val-home{background:var(--gold);color:var(--navy);display:flex;flex-direction:column}
+.val-home p{font-size:17px;margin-top:12px}
+.val-home .vh-big{font:700 22px/1.45 "Rubik";margin-top:14px}
+.val-home .mk-y{background:linear-gradient(transparent 58%,#fff 58%,#fff 94%,transparent 94%)}
+.vh-math{margin-top:auto;padding-top:18px;border-top:2px dashed rgba(23,54,93,.25);font-size:18px}
+.vh-math b{font:900 34px/1 "Rubik";color:var(--pink)}
+.vh-math span{display:block;font-size:16px;margin-top:4px}
 .who-pay{text-align:center;font-size:15px;color:#6b6770;margin-top:6px}
 .leu-note{margin-top:12px;background:#fff;border-radius:12px;padding:10px 14px;font-size:16px;border-right:4px solid var(--pink)}
 .leu-note b{color:var(--navy)}
@@ -163,7 +179,8 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
   .hero .txt{padding-top:0;order:2}
   .hero .art{order:1;min-height:0;height:340px;margin:0 -18px}
   .hero .art img.m,.hero .ann svg{width:300px}
-  .sun .in,.me .in,.cards{grid-template-columns:1fr}
+  .sun .in,.me .in,.cards,.val{grid-template-columns:1fr}
+  .val>div{padding:22px}
   .me .in{justify-items:center;text-align:center}
   .outs{grid-template-columns:1fr 1fr}
   .extras{grid-template-columns:1fr}
@@ -185,6 +202,8 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
 .cd-light .cd-l{color:var(--pink)}
 .cd-light .cd-n b{color:var(--navy)}
 .cd-light .cd-n i{color:#6b6770}
+.price .cd{max-width:100%;box-sizing:border-box}
+@media (max-width:420px){.price .cd{padding:10px 12px}.price .cd-n b{font-size:22px}.price .cd-n i{margin-left:4px}}
 
 /* ---- שאלות ---- */
 .faq{background:#fff}
@@ -334,6 +353,24 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
 <section class="band join" id="join">
   <div class="wrap">
     <h2>מדליקות <em>יחד</em>.</h2>
+    <div class="val">
+      <div class="val-get">
+        <h3>מה את מקבלת</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>5 ערבים רק בשבילך</b> · שעה וחצי כל מפגש, בקבוצה קטנה של אמהות</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>כלים שמנסים כבר למחרת</b> · פשוטים, מעשיים, לרגעים הכי עמוסים בבית</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>שיעורי בית קצרים</b> · ליישום בבית, יחד עם הבעל</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>סיכום אחרי כל מפגש</b> · בקבוצת הוואטסאפ, שום דבר לא הולך לאיבוד</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>ליווי אישי בוואטסאפ</b> · לאורך כל הסדנה, גם בין המפגשים</span></li>
+        </ul>
+      </div>
+      <div class="val-home">
+        <h3>ומה זה נותן לבית?</h3>
+        <p class="vh-big">ערבים עם פחות צעקות, ילדים שמרגישים שיש להם מקום, <span class="mk-y">ואמא שחוזרת להרגיש שיש לה כח.</span></p>
+        <p>הכלים מתאימים לכל גיל, מהתינוק ועד המתבגר. כלומר, הם ממשיכים לעבוד אצלך בבית עוד שנים קדימה, עם כל ילד.</p>
+        <div class="vh-math"><b>196 ₪</b> למפגש<span>פחות מ-33 ₪ ליום, בחודש שמשנה את האווירה בבית</span></div>
+      </div>
+    </div>
     <div class="cards">
       <div class="card">
         <h3>מתי ואיפה</h3>
@@ -347,14 +384,16 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
       <div class="card price">
         <div class="js-early"><span class="tag">מחיר השקה</span>
           <div class="num"><s>1,400</s>980<small> ₪</small></div>
+          <p class="per">כלומר 196 ₪ למפגש</p>
           <p class="until">לחברות הקבוצה ולצופות הסטטוס, עד יום שלישי 15.12 בחצות.</p>
           <div class="cd js-cd cd-light" hidden><span class="cd-l">מחיר ההשקה נגמר בעוד</span><span class="cd-n"><b data-u="d">0</b><i>ימים</i><b data-u="h">00</b><i>שעות</i><b data-u="m">00</b><i>דקות</i><b data-u="s">00</b><i>שניות</i></span></div></div>
         <div class="js-late" hidden><span class="tag">מחיר הסדנה</span>
           <div class="num">1,400<small> ₪</small></div>
+          <p class="per">כלומר 280 ₪ למפגש</p>
           <p class="until">5 מפגשים, ליווי בוואטסאפ ושיעורי בית ליישום.</p></div>
         <a class="btn pink pay js-pay" data-pay="regular" href="#">להרשמה ותשלום – 980 ₪</a>
         <p class="who-pay">לכל הקופות, חוץ מלאומית</p>
-        <div class="leu">חברות לאומית? <b>כל הסדנה יוצאת לכן 340 ₪ בלבד.</b>
+        <div class="leu">חברות לאומית? <b>כל הסדנה יוצאת לכן 340 ₪ בלבד, 68 ₪ למפגש.</b>
           <div class="leu-note"><b>לקוחות לאומית בלבד:</b> יש ללחוץ על הכפתור, ולרשום בקבלה את <b>שם הילד</b> (או אחד הילדים).</div>
           <a class="btn navy pay js-leumit" href="#">לתשלום – לקוחות לאומית</a></div>
       </div>
