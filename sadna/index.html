@@ -135,6 +135,9 @@ a{color:inherit}
 .price .pay{width:100%;margin-top:16px}
 .navy{background:var(--navy);color:#fff}
 .price .per{font:700 18px "Rubik";color:var(--pink);margin-top:8px}
+.price .num.pm{direction:rtl;text-align:right;white-space:nowrap}
+.price .num.pm .u{font-size:26px;font-weight:700;margin-right:4px}
+.price .num.pm s{font-size:24px;margin-right:10px}
 .val{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:36px}
 .val>div{border-radius:26px;padding:28px}
 .val-get{background:#fff;color:var(--ink)}
@@ -383,13 +386,13 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
       </div>
       <div class="card price">
         <div class="js-early"><span class="tag">מחיר השקה</span>
-          <div class="num"><s>1,400</s>980<small> ₪</small></div>
-          <p class="per">כלומר 196 ₪ למפגש</p>
+          <div class="num pm">196<small> ₪</small> <span class="u">למפגש</span> <s>280</s></div>
+          <p class="per">980 ₪ לכל הסדנה (5 מפגשים)</p>
           <p class="until">לחברות הקבוצה ולצופות הסטטוס, עד יום שלישי 15.12 בחצות.</p>
           <div class="cd js-cd cd-light" hidden><span class="cd-l">מחיר ההשקה נגמר בעוד</span><span class="cd-n"><b data-u="d">0</b><i>ימים</i><b data-u="h">00</b><i>שעות</i><b data-u="m">00</b><i>דקות</i><b data-u="s">00</b><i>שניות</i></span></div></div>
         <div class="js-late" hidden><span class="tag">מחיר הסדנה</span>
-          <div class="num">1,400<small> ₪</small></div>
-          <p class="per">כלומר 280 ₪ למפגש</p>
+          <div class="num pm">280<small> ₪</small> <span class="u">למפגש</span></div>
+          <p class="per">1,400 ₪ לכל הסדנה (5 מפגשים)</p>
           <p class="until">5 מפגשים, ליווי בוואטסאפ ושיעורי בית ליישום.</p></div>
         <a class="btn pink pay js-pay" data-pay="regular" href="#">להרשמה ותשלום – 980 ₪</a>
         <p class="who-pay">לכל הקופות, חוץ מלאומית</p>
