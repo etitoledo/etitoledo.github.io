@@ -226,3 +226,18 @@ a.corners-b__pod { text-decoration: none; }
 .tms--shots { align-items: center; grid-auto-columns: minmax(260px, 320px); }
 .tm--shot { background: #fff; padding: 10px; border-radius: 22px; gap: 0; }
 .tm--shot img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+/* דף קיר ההמלצות */
+.wall-sec { background: linear-gradient(180deg, var(--bg) 0%, var(--cream) 100%); padding-top: clamp(40px, 6vw, 70px); }
+.twall { columns: 3 280px; column-gap: 20px; }
+.tw { break-inside: avoid; margin: 0 0 20px; background: #fff; border-radius: 22px; padding: 10px; box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--ink) 45%, transparent); transition: transform .35s var(--ease); }
+.tw:nth-child(3n+1) { rotate: -0.8deg; }
+.tw:nth-child(3n+2) { rotate: 0.6deg; }
+.tw:hover { rotate: 0deg; transform: translateY(-4px); }
+.tw img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.wall-cta { text-align: center; }
+.wall-cta .title em { color: var(--pink); font-style: normal; }
+.wall-cta__p { font-size: 18px; color: var(--muted); margin: 12px auto 24px; max-width: 48ch; }
+.wall-cta__btns { justify-content: center; }
+.tms__all { text-align: center; margin-top: 14px; }
+@media (max-width: 700px) { .twall { columns: 1; max-width: 440px; margin-inline: auto; } .tw { rotate: 0deg !important; } }
