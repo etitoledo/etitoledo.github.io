@@ -388,7 +388,7 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
         <div class="js-early"><span class="tag">מחיר השקה</span>
           <div class="num pm">196<small> ₪</small> <span class="u">למפגש</span> <s>280</s></div>
           <p class="per">980 ₪ לכל הסדנה (5 מפגשים)</p>
-          <p class="until">לחברות הקבוצה ולצופות הסטטוס, עד יום שלישי 15.12 בחצות.</p>
+          <p class="until">לחברות הקבוצה ולצופות הסטטוס, עד מוצאי שבת 19.12 בחצות.</p>
           <div class="cd js-cd cd-light" hidden><span class="cd-l">מחיר ההשקה נגמר בעוד</span><span class="cd-n"><b data-u="d">0</b><i>ימים</i><b data-u="h">00</b><i>שעות</i><b data-u="m">00</b><i>דקות</i><b data-u="s">00</b><i>שניות</i></span></div></div>
         <div class="js-late" hidden><span class="tag">מחיר הסדנה</span>
           <div class="num pm">280<small> ₪</small> <span class="u">למפגש</span></div>
@@ -431,14 +431,14 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
 (function(){
   /* קישורי התשלום ממורנינג. כל עוד קישור ריק, הכפתור פותח וואטסאפ. */
   var PAY={
-    regular:'https://mrng.to/SRd2GiFXVG',   // מחיר השקה 980 ₪ (עד 15.12), כל הקופות חוץ מלאומית
-    late:'',      // מחיר רגיל 1,400 ₪ (מ-16.12)
+    regular:'https://mrng.to/SRd2GiFXVG',   // מחיר השקה 980 ₪ (עד 19.12), כל הקופות חוץ מלאומית
+    late:'',      // מחיר רגיל 1,400 ₪ (מ-20.12). כל עוד ריק, נשאר מחיר ההשקה
     leumit:'https://mrng.to/fVv59k1q6B'     // לקוחות לאומית 1,290 ₪ בלבד
   };
   var msg='היי אתי, אני רוצה להירשם לסדנה בנתניה (27.12)';
   var url='https://wa.me/972584455680?text='+encodeURIComponent(msg);
   document.querySelectorAll('.js-wa').forEach(function(a){a.href=url;a.target='_blank';a.rel='noopener';});
-  var late = new Date() >= new Date('2026-12-16T00:00:00+02:00');
+  var late = !!PAY.late && new Date() >= new Date('2026-12-20T00:00:00+02:00');
   document.querySelectorAll('.js-pay').forEach(function(a){
     var k=a.getAttribute('data-pay'); if(k==='regular'&&late){k='late';a.textContent='להרשמה ותשלום – 1,400 ₪';}
     a.href=PAY[k]||url; a.target='_blank'; a.rel='noopener';
@@ -455,7 +455,7 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
   document.getElementById('lm-x').addEventListener('click',function(){lm.close();});
   document.getElementById('lm-go').addEventListener('click',function(){lm.close();});
   // ספירה לאחור עד סוף מחיר ההשקה
-  var END=new Date('2026-12-16T00:00:00+02:00').getTime();
+  var END=new Date('2026-12-20T00:00:00+02:00').getTime();
   var cds=document.querySelectorAll('.js-cd');
   function pad(n){return (n<10?'0':'')+n;}
   function tick(){
@@ -468,7 +468,7 @@ dialog.lm .x2{background:none;border:0;color:#6b6770;font:600 16px "Assistant";m
     setTimeout(tick,1000);
   }
   tick();
-  // אחרי 15.12 בחצות מחיר ההשקה יורד מהדף לבד
+  // אחרי 19.12 בחצות (ורק אם יש קישור 1,400) מחיר ההשקה יורד מהדף לבד
   if(late){
     document.querySelector('.js-early').hidden=true;
     document.querySelector('.js-late').hidden=false;
