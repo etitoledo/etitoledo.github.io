@@ -931,9 +931,11 @@
   if (/^https?:$/.test(location.protocol) && !PREVIEW && !CLOUD) {
     const m = document.createElement('link');
     m.rel = 'manifest';
-    m.href = 'manifest.webmanifest';
+    m.href = '/rishum/manifest.webmanifest';
     document.head.append(m);
-    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    // בלי עותק שמור בטלפון: הוא גרם לגרסה ישנה להיתקע. מסירים גם את מה שכבר נשמר
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(l => l.filter(r => /\/rishum\/$/.test(r.scope)).forEach(r => r.unregister())).catch(() => {});
+    if (window.caches) caches.keys().then(l => l.filter(k => k.startsWith('rishum-')).forEach(k => caches.delete(k))).catch(() => {});
   }
   start();
 })();

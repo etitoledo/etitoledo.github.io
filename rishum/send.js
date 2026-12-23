@@ -5,7 +5,7 @@
   const { view, helpers: h } = window.LazyApp;
   const { esc, icon } = h;
   const MAX = 12 * 1024 * 1024;
-  const INVITE = { 'ws-netanya-2026-12': 'invite-2026-12-27.png' };
+  const INVITE = { 'ws-netanya-2026-12': '/rishum/invite-2026-12-27.png' };
   const VENUE = { 'ws-netanya-2026-12': '"לב לאחים", רחוב ברקת 2, קומה שנייה, נתניה' };
   const KEY = 'rishum-send';
   const SIGN = 'אתי טולדו\nתחנת כח לאמהות\nhttps://etitoledo.co.il';
