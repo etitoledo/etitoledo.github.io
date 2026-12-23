@@ -10,7 +10,7 @@
   const KEY = 'rishum-send';
   const SIGN = 'אתי טולדו\nתחנת כח לאמהות\nhttps://etitoledo.co.il';
   const newId = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-  const S = { ws: '', subject: '', body: '', files: [], off: {}, copy: true, tab: 'mail', confirm: false, busy: '', note: '', bad: false, mid: newId(), waDone: {} };
+  const S = { ws: '', subject: '', body: '', files: [], off: {}, copy: true, tab: 'mail', confirm: false, busy: '', note: '', bad: false, mid: newId(), waDone: {}, direct: null };
 
   const ws = () => (h.rows.workshops || []).find(w => w.id === S.ws);
   const people = () => { const c = h.table('workshops').capacity; return (h.rows[c.table] || []).filter(p => p[c.via] === S.ws && !(c.skip || []).includes(p.status)); };
@@ -45,6 +45,23 @@
     { id: 'blank', label: 'הודעה חדשה', make: () => ['', ''] }
   ];
 
+  // האם השליחה הישירה כבר הופעלה בחשבון הגוגל. בקשה ריקה: לא שולחת כלום, רק בודקת אם הפעולה מוכרת
+  let probing = false;
+  function probe() {
+    if (probing || S.direct) return;
+    probing = true;
+    h.call('mail', {}).catch(e => { if (e.code === 'bad') S.direct = false; else if (e.code === 'empty') S.direct = true; }).finally(() => { probing = false; if (box() && !box().contains(document.activeElement)) draw(); });
+  }
+  // עד שהיא מופעלת: פותחים מייל מוכן בג'ימייל, עם כל הכתובות בעותק נסתר
+  function gmail() {
+    const inv = S.files.find(f => f.invite);
+    const text = S.body + (inv ? `\n\nההזמנה שלנו:\n${new URL(INVITE[S.ws], location.href.split(/[?#]/)[0]).href}` : '');
+    const to = chosen().map(p => p.email.trim()).join(','), e = encodeURIComponent;
+    const make = b => matchMedia('(pointer: coarse)').matches ? `mailto:?bcc=${e(to)}&subject=${e(S.subject)}&body=${e(b.replace(/\n/g, '\r\n'))}` : `https://mail.google.com/mail/?view=cm&fs=1&bcc=${e(to)}&su=${e(S.subject)}&body=${e(b)}`;
+    const full = make(text), long = full.length > 7500;
+    return { url: long ? make('') : full, long, text };
+  }
+
   async function addInvite() {
     const src = INVITE[S.ws];
     if (!src || S.files.some(f => f.invite)) return;
@@ -74,9 +91,11 @@
       <div class="btn-row">${tab('mail', 'במייל', 'mail')}${tab('wa', 'בוואטסאפ', 'chat')}</div>
       ${S.tab === 'mail' ? `<section class="card set"><h3>2. למי שולחים מייל</h3>
         ${can.length ? `<div class="group__people send__plain">${can.map(p => `<label class="group__p send__pick"><span><b>${esc(p.name)}</b><small class="ltr">${esc(p.email)}</small></span><input type="checkbox" data-in="pick" data-id="${esc(p.id)}" ${S.off[p.id] ? '' : 'checked'}></label>`).join('')}</div>` : '<p class="muted">עוד אין נרשמות עם כתובת מייל.</p>'}
-        <p class="muted">כל אחת מקבלת מייל נפרד, ולא רואה את האחרות. התשובות מגיעות לג'ימייל שלך.</p>
-        <label class="group__p send__pick"><span><b>עותק גם אליי</b></span><input type="checkbox" data-in="copy" ${S.copy ? 'checked' : ''}></label>
-        ${S.confirm ? `<div class="demo-note"><b>לשלוח עכשיו ל-${to.length} נשים?</b><br>נושא: ${esc(S.subject)}${S.files.length ? `<br>קבצים: ${S.files.length}` : ''}</div>
+        ${S.direct === false ? '' : `<p class="muted">כל אחת מקבלת מייל נפרד, ולא רואה את האחרות. התשובות מגיעות לג'ימייל שלך.</p>
+        <label class="group__p send__pick"><span><b>עותק גם אליי</b></span><input type="checkbox" data-in="copy" ${S.copy ? 'checked' : ''}></label>`}
+        ${S.direct === false ? `<button type="button" class="btn btn--primary" data-act="gmail" ${to.length ? '' : 'disabled'}>${icon('mail')}פתיחת המייל ל-${to.length} בג'ימייל</button>
+          <p class="muted">נפתח מייל מוכן עם הנוסח ועם כל הכתובות בעותק נסתר. שם לוחצים "שליחה".${S.files.some(f => f.invite) ? ' ההזמנה מצטרפת כקישור.' : ''}${S.files.some(f => !f.invite) ? ' <b>את הקבצים מצרפים שם, בסיכה.</b>' : ''}</p>`
+        : S.confirm ? `<div class="demo-note"><b>לשלוח עכשיו ל-${to.length} נשים?</b><br>נושא: ${esc(S.subject)}${S.files.length ? `<br>קבצים: ${S.files.length}` : ''}</div>
           <div class="btn-row"><button type="button" class="btn btn--primary" data-act="send" ${S.busy ? 'disabled' : ''}>${icon('check')}${S.busy === 'send' ? 'שולחת, רגע...' : 'כן, לשלוח'}</button><button type="button" class="btn btn--ghost" data-act="cancel" ${S.busy ? 'disabled' : ''}>עוד לא</button></div>`
         : `<div class="btn-row"><button type="button" class="btn btn--primary" data-act="ask" ${S.busy || !to.length ? 'disabled' : ''}>${icon('mail')}שליחה ל-${to.length}</button><button type="button" class="btn btn--ghost" data-act="test" ${S.busy ? 'disabled' : ''}>${S.busy === 'test' ? 'שולחת...' : 'בדיקה, רק אליי'}</button></div>`}
         <p class="${S.bad ? 'send__err' : 'muted'}" role="status">${esc(S.note)}</p>
@@ -108,7 +127,7 @@
       Object.assign(S, { ws: id, subject: '', body: '', files: [], off: {}, waDone: {} }); changed();
       try { const k = JSON.parse(sessionStorage.getItem(KEY)); if (k && k.ws === id) Object.assign(S, { subject: k.subject, body: k.body }); } catch { /* ריק */ }
     }
-    S.confirm = false;
+    S.confirm = false; setTimeout(probe, 0);
     return `${h.top('שליחה לקבוצה', ws().name, `#/t/workshops/${esc(id)}`)}<div id="send-root">${html()}</div>`;
   });
 
@@ -193,6 +212,13 @@
     if (act === 'cancel') { S.confirm = false; draw(); }
     if (act === 'send') send(false);
     if (act === 'test') send(true);
+    if (act === 'gmail') {
+      const bad = problem(); if (bad) { say(bad, true); return; }
+      const g = gmail();
+      if (g.long && navigator.clipboard) navigator.clipboard.writeText(g.text).catch(() => {});
+      if (g.url.startsWith('mailto:')) location.href = g.url; else window.open(g.url, '_blank', 'noopener');
+      say(g.long ? 'ההודעה ארוכה, אז היא הועתקה. מדביקים אותה בתוך המייל שנפתח.' : 'המייל נפתח. נשאר ללחוץ שם "שליחה".');
+    }
     if (act === 'share') share();
     if (act === 'dl') download(S.files[+id]);
     if (act === 'wa1') { S.waDone[id] = 1; setTimeout(draw, 300); }
