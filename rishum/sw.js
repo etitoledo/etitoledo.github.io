@@ -1,7 +1,7 @@
 // שומר את קבצי המערכת בטלפון, כדי שהיא תיפתח מהר גם עם קליטה חלשה.
 // הנתונים עצמם תמיד מגיעים מהענן.
-const CACHE = 'rishum-v4';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'send.js', 'blueprint.js', 'config.js', 'smart.js', 'icon.svg', 'manifest.webmanifest'];
+const CACHE = 'rishum-v5';
+const SHELL = ['./', 'index.html', 'app.css?v=5', 'app.js?v=5', 'send.js?v=5', 'blueprint.js', 'config.js', 'smart.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

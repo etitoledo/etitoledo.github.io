@@ -339,7 +339,7 @@
       ${header}
       <div class="kpis">${kpis}</div>
       ${window.SMART ? `<a class="voice-cta" href="#/voice">${icon('mic')}<span><b>הוספה מהירה</b><small>מדברים או מדביקים הודעה מוואטסאפ</small></span></a>` : ''}
-      ${LIVE && (DB.rows.workshops || []).length ? `<a class="voice-cta" href="#/x/send">${icon('mail')}<span><b>שליחה לקבוצה</b><small>מייל, קבצים והזמנות, גם בוואטסאפ</small></span></a>` : ''}
+      ${sendCta()}
       <div class="quick">${BP.tables.map(t => `<a class="chip-btn" href="#/t/${t.id}/new">${icon('plus')}${esc(t.item)}</a>`).join('')}</div>
       ${focusT ? `<section class="section"><div class="section__head"><h2>${esc(dash.focus.label || 'מחכה לטיפול')}</h2><a href="#/t/${focusT.id}">הכל</a></div>
         <div class="list">${focusRows.length ? focusRows.map(r => itemHtml(focusT, r)).join('') : `<div class="empty"><b>אין כרגע מה לטפל</b>הכל מטופל. כל הכבוד.</div>`}</div></section>` : ''}
@@ -367,6 +367,7 @@
     return rows.length;
   }
 
+  const sendCta = () => (LIVE && (DB.rows.workshops || []).length ? `<a class="voice-cta" href="#/x/send">${icon('mail')}<span><b>שליחת מייל או וואטסאפ</b><small>לכל הנרשמות, עם קבצים והזמנה</small></span></a>` : '');
   views.list = t => {
     const all = DB.rows[t.id] || [];
     const sf = statusField(t);
@@ -382,6 +383,7 @@
       ? `<div class="board">${optList(sf).map(o => { const col = sortRows(t, rows.filter(r => r[sf.id] === o.v)); return `<div class="col"><div class="col__head"><span class="dot" style="--c:var(--c-${o.color || 'gray'})"></span>${esc(o.v)}<em>${col.length}</em></div>${col.length ? col.map(r => itemHtml(t, r, true)).join('') : '<div class="empty">ריק</div>'}</div>`; }).join('')}</div>`
       : `<div class="list">${sorted.length ? sorted.map(r => itemHtml(t, r)).join('') : emptyHtml(t, all.length > 0)}</div>`;
     return `${topHtml(t.label, `${all.length} ${all.length === 1 ? t.item : t.label}`)}
+      ${t.id === 'signups' || t.id === 'workshops' ? sendCta() : ''}
       <div class="search">${icon('search')}<input type="search" data-search="${t.id}" value="${esc(q)}" placeholder="חיפוש ב${esc(t.label)}" aria-label="חיפוש"></div>
       ${sf && mode !== 'board' ? `<div class="chips"><button class="chip-btn ${fv ? '' : 'on'}" data-filter="${t.id}" data-v="">הכל <em>${rows.length}</em></button>${optList(sf).map(o => `<button class="chip-btn ${fv === o.v ? 'on' : ''}" data-filter="${t.id}" data-v="${esc(o.v)}"><span class="dot" style="--c:var(--c-${o.color || 'gray'})"></span>${esc(o.v)} <em>${counts[o.v]}</em></button>`).join('')}</div>` : ''}
       ${t.board && sf ? `<div class="toolbar"><small>${listRows.length} מוצגים</small><div class="seg-view"><button class="${mode === 'list' ? 'on' : ''}" data-mode="${t.id}" data-v="list">${icon('rows')}רשימה</button><button class="${mode === 'board' ? 'on' : ''}" data-mode="${t.id}" data-v="board">${icon('board')}לוח</button></div></div>` : ''}
