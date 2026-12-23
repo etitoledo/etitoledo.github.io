@@ -75,7 +75,7 @@
 @media (max-width: 640px) {
   .pop { align-items: end; padding: 10px; }
   .pop__box { grid-template-columns: 1fr; gap: 12px; padding: 18px 16px 8px; transform: translateY(60px); }
-  .pop__reel { width: 46%; max-width: 180px; justify-self: center; aspect-ratio: 1; border-radius: 50%; border: 4px solid #fff; }
+  .pop__reel { width: 46%; max-width: 156px; justify-self: center; aspect-ratio: 4 / 5; border-radius: 22px; border: 4px solid #fff; }
   .pop__sound { inset-inline: 50% auto; bottom: 8px; translate: 50% 0; width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
   .pop__sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pop__btns { gap: 10px; }
