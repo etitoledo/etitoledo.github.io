@@ -113,10 +113,10 @@
   const token = { get: () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } }, set: v => { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch { /* ריק */ } } };
   // כל הפניות לגיליון בגוגל עוברות כאן. פעולה שבטוח לחזור עליה מנסה פעם נוספת לפני שהיא נכשלת
   async function call(action, payload = {}) {
-    const safe = !['login', 'code', 'setpass'].includes(action);
+    const safe = !['login', 'code', 'setpass', 'mail'].includes(action);
     for (let i = 0; ; i++) {
       let r;
-      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 40000);
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), action === 'mail' ? 300000 : 40000);
       try {
         const res = await fetch(CFG.googleUrl, { method: 'POST', body: JSON.stringify({ ...payload, action, token: token.get() }), credentials: 'omit', signal: ctl.signal });
         r = await res.json();
@@ -265,8 +265,9 @@
     const link = /^https:\/\//.test(r.wa_group || '') ? r.wa_group : '';
     const msg = p => link ? `היי ${first(p.name)}, כאן אתי טולדו. שמחה שאת איתנו בסדנה "${r.name}"! זה הקישור לקבוצת הוואטסאפ של הסדנה: ${link}` : `היי ${first(p.name)}, כאן אתי טולדו. `;
     return `<section class="card set group"><h3>קשר עם הקבוצה</h3>
+      <a class="btn btn--primary" href="#/x/send?w=${encodeURIComponent(r.id)}">${icon('mail')}שליחת מייל או וואטסאפ</a>
       <div class="group__row"><b>מייל לכל הקבוצה</b><small class="muted">${emails.length} מתוך ${people.length} השאירו מייל</small>
-        ${emails.length ? `<div class="btn-row" style="margin:6px 0 0;flex-wrap:wrap"><a class="btn btn--primary btn--sm" href="mailto:?bcc=${encodeURIComponent(emails.join(','))}" target="_blank" rel="noopener">${icon('mail')}מייל לכולן</a><button class="btn btn--ghost btn--sm" data-copy-text="${esc(emails.join(', '))}">העתקת כל המיילים</button></div><p class="muted ltr group__list">${esc(emails.join(', '))}</p>` : ''}
+        ${emails.length ? `<div class="btn-row" style="margin:6px 0 0;flex-wrap:wrap"><button class="btn btn--ghost btn--sm" data-copy-text="${esc(emails.join(', '))}">העתקת כל המיילים</button></div><p class="muted ltr group__list">${esc(emails.join(', '))}</p>` : ''}
       </div>
       <div class="group__row"><b>קבוצת וואטסאפ</b>
         ${link ? `<small class="muted">כל כפתור וואטסאפ למטה שולח לה את הקישור לקבוצה.</small><div class="btn-row" style="margin:6px 0 0;flex-wrap:wrap"><a class="btn btn--ghost btn--sm" href="${esc(link)}" target="_blank" rel="noopener">${icon('chat')}פתיחת הקבוצה</a><button class="btn btn--ghost btn--sm" data-copy-text="${esc(phones.join('\n'))}">העתקת כל הטלפונים</button></div>`
@@ -338,6 +339,7 @@
       ${header}
       <div class="kpis">${kpis}</div>
       ${window.SMART ? `<a class="voice-cta" href="#/voice">${icon('mic')}<span><b>הוספה מהירה</b><small>מדברים או מדביקים הודעה מוואטסאפ</small></span></a>` : ''}
+      ${LIVE && (DB.rows.workshops || []).length ? `<a class="voice-cta" href="#/x/send">${icon('mail')}<span><b>שליחה לקבוצה</b><small>מייל, קבצים והזמנות, גם בוואטסאפ</small></span></a>` : ''}
       <div class="quick">${BP.tables.map(t => `<a class="chip-btn" href="#/t/${t.id}/new">${icon('plus')}${esc(t.item)}</a>`).join('')}</div>
       ${focusT ? `<section class="section"><div class="section__head"><h2>${esc(dash.focus.label || 'מחכה לטיפול')}</h2><a href="#/t/${focusT.id}">הכל</a></div>
         <div class="list">${focusRows.length ? focusRows.map(r => itemHtml(focusT, r)).join('') : `<div class="empty"><b>אין כרגע מה לטפל</b>הכל מטופל. כל הכבוד.</div>`}</div></section>` : ''}
@@ -600,6 +602,8 @@
     save: (tableId, row) => api.save(tableId, row),
     remove: (tableId, id) => api.remove(tableId, id),
     toast: (text, undo) => toast(text, undo),
+    call: (action, payload) => { if (!LIVE) return Promise.reject(Object.assign(new Error('בהדגמה לא שולחים מיילים.'), { code: 'demo' })); return call(action, payload); },
+    reload: () => (LIVE ? loadLive(true) : Promise.resolve()),
     render: () => render()
   };
   window.LazyApp = {
@@ -856,7 +860,7 @@
   }
   function busyEditing() {
     const a = document.activeElement;
-    return /\/(new|edit)|#\/voice/.test(location.hash) || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName));
+    return /\/(new|edit)|#\/voice|#\/x\/send/.test(location.hash) || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName));
   }
   async function startCloud() {
     applyTheme();
